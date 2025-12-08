@@ -12,5 +12,3 @@ axios.defaults.baseURL = process.env.REACT_APP_API_URL || '';
 
 // Enable sending cookies with cross-origin requests (needed for authentication)
 axios.defaults.withCredentials = true;
-
-export default axios;
