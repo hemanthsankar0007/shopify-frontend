@@ -11,6 +11,7 @@
 
 # Build files
 /frontend/build
+/build
 /dist
 
 # Logs

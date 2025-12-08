@@ -8,8 +8,6 @@ import { addCartItemRequest, addCartItemSuccess, addCartItemFail } from '../slic
 import axios from 'axios';
 import { toast } from 'react-toastify';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || '';
-
 /**
  * Add item to cart
  * @param {string} id - Product ID
@@ -19,7 +17,7 @@ export const addCartItem = (id, quantity) => async (dispatch) => {
     try {
         dispatch(addCartItemRequest());
         
-        const { data } = await axios.get(`${API_BASE_URL}/api/v1/product/${id}`);
+        const { data } = await axios.get(`/api/v1/product/${id}`);
         
         if (!data.success || !data.product) {
             throw new Error('Product not found');

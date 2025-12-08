@@ -1,5 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+// Import axios configuration first to ensure global defaults (baseURL, withCredentials) 
+// are set before any other modules use axios
+import './axiosConfig';
 import App from './App';
 import store from './store'
 import {Provider } from 'react-redux';
