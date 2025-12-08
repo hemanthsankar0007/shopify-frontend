@@ -42,13 +42,6 @@ import {
 } from '../slices/userSlice'
 import axios from 'axios';
 
-// Always include cookies for auth flows
-axios.defaults.withCredentials = true;
-
-// Use the same API base URL everywhere so auth works in both dev (localhost:3000 -> 8000)
-// and production (deployed frontend -> backend).
-const API_BASE_URL = process.env.REACT_APP_API_URL || '';
-
 const getErrorMessage = (error) => error?.response?.data?.message || error?.message || 'Something went wrong';
 
 /**
@@ -59,9 +52,8 @@ export const login = (email, password) => async (dispatch) => {
         dispatch(loginRequest());
         
         const { data } = await axios.post(
-            `${API_BASE_URL}/api/v1/login`,
-            { email, password },
-            { withCredentials: true }
+            '/api/v1/login',
+            { email, password }
         );
         
         dispatch(loginSuccess(data));
@@ -84,12 +76,11 @@ export const register = (userData) => async (dispatch) => {
         const config = {
             headers: {
                 'Content-Type': 'multipart/form-data'
-            },
-            withCredentials: true
+            }
         };
         
         const { data } = await axios.post(
-            `${API_BASE_URL}/api/v1/register`,
+            '/api/v1/register',
             userData,
             config
         );
@@ -107,10 +98,7 @@ export const loadUser = () => async (dispatch) => {
     try {
         dispatch(loadUserRequest());
         
-        const { data } = await axios.get(
-            `${API_BASE_URL}/api/v1/me`,
-            { withCredentials: true }
-        );
+        const { data } = await axios.get('/api/v1/me');
         
         dispatch(loadUserSuccess(data));
     } catch (error) {
@@ -123,10 +111,7 @@ export const loadUser = () => async (dispatch) => {
  */
 export const logout = () => async (dispatch) => {
     try {
-        await axios.get(
-            `${API_BASE_URL}/api/v1/logout`,
-            { withCredentials: true }
-        );
+        await axios.get('/api/v1/logout');
         
         dispatch(logoutSuccess());
     } catch (error) {
@@ -144,12 +129,11 @@ export const updateProfile = (userData) => async (dispatch) => {
         const config = {
             headers: {
                 'Content-Type': 'multipart/form-data'
-            },
-            withCredentials: true
+            }
         };
         
         const { data } = await axios.put(
-            `${API_BASE_URL}/api/v1/profile/update`,
+            '/api/v1/profile/update',
             userData,
             config
         );
@@ -168,9 +152,8 @@ export const updatePassword = (passwords) => async (dispatch) => {
         dispatch(updatePasswordRequest());
         
         const { data } = await axios.put(
-            `${API_BASE_URL}/api/v1/password/change`,
-            passwords,
-            { withCredentials: true }
+            '/api/v1/password/change',
+            passwords
         );
         
         dispatch(updatePasswordSuccess(data));
@@ -187,9 +170,8 @@ export const forgotPassword = (email) => async (dispatch) => {
         dispatch(forgotPasswordRequest());
         
         const { data } = await axios.post(
-            `${API_BASE_URL}/api/v1/password/forgot`,
-            { email },
-            { withCredentials: true }
+            '/api/v1/password/forgot',
+            { email }
         );
         
         dispatch(forgotPasswordSuccess(data));
@@ -206,9 +188,8 @@ export const resetPassword = (token, passwords) => async (dispatch) => {
         dispatch(resetPasswordRequest());
         
         const { data } = await axios.post(
-            `${API_BASE_URL}/api/v1/password/reset/${token}`,
-            passwords,
-            { withCredentials: true }
+            `/api/v1/password/reset/${token}`,
+            passwords
         );
         
         dispatch(resetPasswordSuccess(data));
@@ -221,7 +202,7 @@ export const getUsers =  () => async (dispatch) => {
 
     try {
         dispatch(usersRequest())
-        const { data }  = await axios.get(`${API_BASE_URL}/api/v1/admin/users`, { withCredentials: true });
+        const { data }  = await axios.get('/api/v1/admin/users');
         dispatch(usersSuccess(data))
     } catch (error) {
         dispatch(usersFail(getErrorMessage(error)))
@@ -233,7 +214,7 @@ export const getUser = id => async (dispatch) => {
 
     try {
         dispatch(userRequest())
-        const { data }  = await axios.get(`${API_BASE_URL}/api/v1/admin/user/${id}`, { withCredentials: true });
+        const { data }  = await axios.get(`/api/v1/admin/user/${id}`);
         dispatch(userSuccess(data))
     } catch (error) {
         dispatch(userFail(getErrorMessage(error)))
@@ -245,7 +226,7 @@ export const deleteUser = id => async (dispatch) => {
 
     try {
         dispatch(deleteUserRequest())
-        await axios.delete(`${API_BASE_URL}/api/v1/admin/user/${id}`, { withCredentials: true });
+        await axios.delete(`/api/v1/admin/user/${id}`);
         dispatch(deleteUserSuccess())
     } catch (error) {
         dispatch(deleteUserFail(getErrorMessage(error)))
@@ -262,7 +243,7 @@ export const updateUser = (id, formData) => async (dispatch) => {
                 'Content-type': 'application/json'
             }
         }
-        await axios.put(`${API_BASE_URL}/api/v1/admin/user/${id}`, formData, { ...config, withCredentials: true });
+        await axios.put(`/api/v1/admin/user/${id}`, formData, config);
         dispatch(updateUserSuccess())
     } catch (error) {
         dispatch(updateUserFail(getErrorMessage(error)))
